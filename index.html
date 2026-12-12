@@ -6,263 +6,338 @@
     <title>Bio | FUCKDARKSIDEE</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
 
-        body { 
-            margin: 0; background: #000; color: #fff; 
-            font-family: 'Space Grotesk', sans-serif; overflow: hidden; 
-            user-select: none;
+        :root {
+            --bg-obsidian: #060608;
+            --ivory: #f4f2ed;
+            --platinum: #d6cfc2;
+            --muted: rgba(244, 242, 237, 0.52);
+            --glass-bg: rgba(14, 14, 18, 0.62);
+            --glass-border: rgba(255, 255, 255, 0.09);
+            --glass-highlight: rgba(255, 255, 255, 0.07);
+            --iris-halo: rgba(158, 27, 34, 0.16);
         }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg-obsidian);
+            color: var(--ivory);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono-ui { font-family: 'JetBrains Mono', monospace; }
+
         @media (pointer: fine) {
-            body { cursor: none; }
+            body, a, button, input[type="range"], .avatar-wrapper, .iris-btn, .panel-btn, .track-item {
+                cursor: none !important;
+            }
         }
 
         #preloader {
-            position: fixed; inset: 0; background: #030305; z-index: 11000;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1); cursor: pointer;
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, #111116 0%, #050507 75%);
+            z-index: 11000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.6s ease;
+            cursor: pointer;
         }
-        .loader-wrapper {
-            display: flex; align-items: center; position: relative;
-        }
+
         .loader-text {
-            font-size: 2.2rem; font-weight: 900; letter-spacing: 0.15em; text-align: center;
-            color: #ffffff;
-            text-shadow: 0 0 25px rgba(255,255,255,0.2);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--ivory);
+            background: linear-gradient(180deg, #ffffff 0%, #a8a298 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        @media(min-width: 640px) {
-            .loader-text { font-size: 3.5rem; }
+        @media (min-width: 640px) {
+            .loader-text { font-size: 3.1rem; }
         }
+
+        .loader-caret {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background: var(--platinum);
+            margin-left: 6px;
+            vertical-align: -0.15em;
+            animation: caretBlink 1s step-end infinite;
+        }
+        @keyframes caretBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
         .loader-sub {
-            font-size: 0.75rem; letter-spacing: 0.35em; color: rgba(255,255,255,0.4);
-            margin-top: 1.5rem; text-transform: uppercase; text-align: center;
-            opacity: 0; transform: translateY(10px); transition: all 0.6s ease;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            color: rgba(244, 242, 237, 0.38);
+            margin-top: 1.5rem;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .loader-sub.visible {
-            opacity: 1; transform: translateY(0);
-            animation: subPulse 1.5s infinite alternate;
+            opacity: 1;
+            transform: translateY(0);
+            animation: subBreathe 2.6s ease-in-out infinite;
         }
-        @keyframes subPulse {
-            from { text-shadow: none; color: rgba(255,255,255,0.4); }
-            to { text-shadow: 0 0 12px #00fff9; color: #00fff9; }
+        @keyframes subBreathe {
+            0%, 100% { color: rgba(244, 242, 237, 0.35); }
+            50% { color: rgba(244, 242, 237, 0.85); }
         }
 
         .noise {
-            position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.04;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            pointer-events: none;
+            opacity: 0.032;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
         }
 
-        #canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 0.8s ease; }
-        
+        #canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
         #bg-video {
-            position: fixed; inset: 0; width: 100%; height: 100%;
-            object-fit: cover; z-index: 0; pointer-events: none;
-            opacity: 1; transition: opacity 0.8s ease;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 1;
+            filter: saturate(0.72) contrast(1.06) brightness(0.58);
+            transition: opacity 0.8s ease;
         }
         #bg-video.hidden-bg { opacity: 0; }
 
+        .bg-vignette {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 48%, rgba(6, 6, 8, 0.14) 0%, rgba(6, 6, 8, 0.74) 68%, rgba(4, 4, 6, 0.94) 100%),
+                linear-gradient(180deg, rgba(6, 6, 8, 0.48) 0%, transparent 25%, transparent 72%, rgba(6, 6, 8, 0.72) 100%);
+        }
+
         .cursor-dot {
-            width: 5px; height: 5px; background: #fff; border-radius: 50%;
-            position: fixed; pointer-events: none; z-index: 10000; display: none;
+            width: 5px;
+            height: 5px;
+            background: var(--ivory);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10002;
+            display: none;
+            opacity: 0;
+            transition: transform 0.15s ease, opacity 0.25s ease;
         }
         .cursor-ring {
-            width: 30px; height: 30px; border: 1px solid rgba(255,255,255,0.5);
-            border-radius: 50%; position: fixed; pointer-events: none; z-index: 9999;
-            will-change: transform; transition: width 0.2s, height 0.2s, border-color 0.2s; display: none;
+            width: 32px;
+            height: 32px;
+            border: 1px solid rgba(244, 242, 237, 0.35);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10001;
+            opacity: 0;
+            will-change: transform, width, height;
+            transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), height 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+            display: none;
         }
         @media (pointer: fine) {
             .cursor-dot, .cursor-ring { display: block; }
         }
 
-        .cursor-trail {
-            position: fixed; width: 6px; height: 6px; border-radius: 50%;
-            pointer-events: none; z-index: 9998; background: #00fff9;
-            transform: translate(-50%, -50%);
-            animation: trailFade 0.6s linear forwards;
+        .click-ripple {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 1px solid rgba(244, 242, 237, 0.45);
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%) scale(1);
+            animation: rippleOut 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-        @keyframes trailFade {
-            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; box-shadow: 0 0 8px #00fff9; }
-            100% { transform: translate(-50%, -50%) scale(0.2); opacity: 0; background: #ff00c1; }
-        }
-
-        .click-cross {
-            position: fixed; color: #00fff9; font-family: monospace; font-size: 24px; line-height: 1;
-            pointer-events: none; z-index: 10001; margin-top: -2px;
-            transform: translate(-50%, -50%);
-            animation: crossAnim 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes crossAnim {
-            0% { transform: translate(-50%, -50%) scale(0.5) rotate(0deg); opacity: 1; text-shadow: 0 0 10px #00fff9; }
-            100% { transform: translate(-50%, -50%) scale(2) rotate(90deg); opacity: 0; color: #ff00c1; text-shadow: 0 0 20px #ff00c1; }
-        }
-        
-        .click-pixel {
-            position: fixed; width: 3px; height: 3px; background: #ff00c1;
-            pointer-events: none; z-index: 10001;
-            transform: translate(-50%, -50%);
-            animation: pixelAnim 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        @keyframes pixelAnim {
-            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; box-shadow: 0 0 5px #ff00c1; }
-            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0); opacity: 0; }
+        @keyframes rippleOut {
+            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.65; }
+            100% { transform: translate(-50%, -50%) scale(3.6); opacity: 0; }
         }
 
-        .glitch { position: relative; display: inline-block; }
-        @media (pointer: fine) {
-            .glitch { cursor: none; }
-            .glitch::before, .glitch::after {
-                content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-                opacity: 0; pointer-events: none;
-            }
-            .glitch:hover::before {
-                left: 2px; text-shadow: -2px 0 #ff00c1; clip: rect(44px, 450px, 56px, 0);
-                animation: glitch-anim 5s infinite linear alternate-reverse; opacity: 1;
-            }
-            .glitch:hover::after {
-                left: -2px; text-shadow: -2px 0 #00fff9; clip: rect(44px, 450px, 56px, 0);
-                animation: glitch-anim2 5s infinite linear alternate-reverse; opacity: 1;
-            }
+        .hud-pill {
+            background: var(--glass-bg);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid var(--glass-border);
+            box-shadow: inset 0 1px 0 var(--glass-highlight), 0 14px 36px rgba(0, 0, 0, 0.48);
         }
-        @keyframes glitch-anim { 0% { clip: rect(10px, 9999px, 86px, 0); } 20% { clip: rect(72px, 9999px, 14px, 0); } 40% { clip: rect(31px, 9999px, 94px, 0); } 60% { clip: rect(82px, 9999px, 44px, 0); } 80% { clip: rect(23px, 9999px, 66px, 0); } 100% { clip: rect(61px, 9999px, 21px, 0); } }
-        @keyframes glitch-anim2 { 0% { clip: rect(65px, 9999px, 100px, 0); } 20% { clip: rect(21px, 9999px, 9px, 0); } 40% { clip: rect(43px, 9999px, 78px, 0); } 60% { clip: rect(12px, 9999px, 34px, 0); } 80% { clip: rect(88px, 9999px, 5px, 0); } 100% { clip: rect(34px, 9999px, 87px, 0); } }
-
-        .glass-btn {
-            background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            outline: none !important; -webkit-tap-highlight-color: transparent;
-        }
-        @media (pointer: fine) { .glass-btn { cursor: none; } }
-        .glass-btn-3d { transform-style: preserve-3d; transition: transform 0.1s; }
-        .glass-btn-content { transform: translateZ(40px); }
-        .glass-btn-glow {
-            position: absolute; inset: 0; background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0.1), transparent 40%);
-            opacity: 0; transition: opacity 0.3s; pointer-events: none;
-        }
-        .glass-btn:hover .glass-btn-glow { opacity: 1; }
-
-        button, input, a, *:focus { outline: none !important; box-shadow: none !important; }
-
-        #audio-dock {
-            transform: translateX(-50%) translateY(100px); opacity: 0;
-            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            max-width: 90vw;
-        }
-        @media (pointer: fine) { #audio-dock { cursor: none; } }
-        #audio-dock.active { transform: translateX(-50%) translateY(0); opacity: 1; }
-        
-        .audio-bars .bar { transition: all 0.2s; }
-        .audio-bars.playing .bar:nth-child(1) { animation: eq 0.8s ease-in-out infinite alternate; }
-        .audio-bars.playing .bar:nth-child(2) { animation: eq 0.5s ease-in-out infinite alternate-reverse; }
-        .audio-bars.playing .bar:nth-child(3) { animation: eq 1s ease-in-out infinite alternate; }
-        .audio-bars.playing .bar:nth-child(4) { animation: eq 0.6s ease-in-out infinite alternate-reverse; }
-        @keyframes eq { 0% { height: 3px; background: #ff00c1; box-shadow: 0 0 5px #ff00c1; } 100% { height: 16px; background: #00fff9; box-shadow: 0 0 10px #00fff9; } }
-
-        input[type=range] { -webkit-appearance: none; background: transparent; width: 45px; transition: width 0.3s; }
-        @media (pointer: fine) { input[type=range] { cursor: none; } }
-        #audio-dock:hover input[type=range] { width: 70px; }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none; height: 8px; width: 8px; border-radius: 50%;
-            background: #fff; margin-top: -2.5px; transition: background 0.3s;
-        }
-        input[type=range]:hover::-webkit-slider-thumb { background: #00fff9; box-shadow: 0 0 8px #00fff9; }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 3px; background: rgba(255,255,255,0.2); border-radius: 2px; }
 
         #clock-widget {
-            position: fixed; top: 16px; left: 16px; z-index: 100;
-            background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
-            padding: 8px 12px; font-family: monospace; font-size: 10px;
-            display: flex; flex-direction: column; gap: 3px; opacity: 0;
-            transform: translateY(-20px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 100;
+            border-radius: 14px;
+            padding: 8px 13px;
+            font-size: 11px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            opacity: 0;
+            transform: translateY(-16px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
             pointer-events: none;
         }
-        @media(min-width: 640px) {
-            #clock-widget { top: 24px; left: 24px; padding: 10px 16px; font-size: 11px; border-radius: 14px; gap: 4px; }
+        @media (min-width: 640px) {
+            #clock-widget { top: 22px; left: 24px; padding: 9px 15px; }
         }
         #clock-widget.active { opacity: 1; transform: translateY(0); }
 
-        #pricing-btn {
-            position: fixed; top: 82px; left: 16px; z-index: 100;
-            background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
-            padding: 8px 12px; font-family: monospace; font-size: 10px;
-            display: flex; align-items: center; gap: 6px; opacity: 0;
-            transform: translateY(-20px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            color: #fff; text-decoration: none;
-        }
-        @media(min-width: 640px) {
-            #pricing-btn { top: 96px; left: 24px; padding: 10px 16px; font-size: 11px; border-radius: 14px; }
-        }
-        #pricing-btn.active { opacity: 1; transform: translateY(0); }
-        #pricing-btn:hover { border-color: rgba(0,255,249,0.4); color: #00fff9; background: rgba(0,255,249,0.1); }
-        @media (pointer: fine) { #pricing-btn { cursor: none; } }
-
         #bg-panel {
-            position: fixed; top: 16px; right: 16px; z-index: 100;
-            background: rgba(10,10,10,0.75); backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.08); border-radius: 12px;
-            padding: 4px; display: flex; align-items: center; gap: 4px; opacity: 0;
-            transform: translateY(-20px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 100;
+            border-radius: 14px;
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            opacity: 0;
+            transform: translateY(-16px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        @media(min-width: 640px) {
-            #bg-panel { top: 24px; right: 24px; padding: 6px; border-radius: 14px; gap: 6px; }
+        @media (min-width: 640px) {
+            #bg-panel { top: 22px; right: 24px; padding: 5px; gap: 5px; }
         }
         #bg-panel.active { opacity: 1; transform: translateY(0); }
+
         .panel-btn {
-            background: transparent; border: 1px solid transparent;
-            color: rgba(255,255,255,0.4); font-family: monospace; font-size: 10px;
-            padding: 5px 10px; border-radius: 8px; transition: all 0.25s ease;
-            letter-spacing: 0.05em;
+            background: transparent;
+            border: 1px solid transparent;
+            color: rgba(244, 242, 237, 0.45);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 500;
+            padding: 6px 11px;
+            border-radius: 9px;
+            transition: all 0.25s ease;
+            letter-spacing: 0.06em;
         }
-        @media (pointer: fine) { .panel-btn { cursor: none; } }
-        .panel-btn.active { background: rgba(0,255,249,0.12); border-color: rgba(0,255,249,0.3); color: #00fff9; text-shadow: 0 0 8px rgba(0,255,249,0.4); }
-        .panel-btn:hover:not(.active) { color: #fff; background: rgba(255,255,255,0.05); }
-
-        #terminal-modal {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(12px);
-            z-index: 12000; display: flex; align-items: center; justify-content: center;
-            opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1rem;
+        .panel-btn.active {
+            background: rgba(244, 242, 237, 0.12);
+            border-color: rgba(244, 242, 237, 0.22);
+            color: var(--ivory);
         }
-        #terminal-modal.active { opacity: 1; pointer-events: auto; }
-        .terminal-box {
-            width: 100%; max-width: 650px; height: 380px; background: #0a0a0a;
-            border: 1px solid rgba(0,255,249,0.3); border-radius: 12px;
-            display: flex; flex-direction: column; overflow: hidden;
-            box-shadow: 0 0 30px rgba(0,255,249,0.15);
-        }
-        .terminal-header {
-            background: #121212; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
-            display: flex; justify-content: space-between; align-items: center; font-family: monospace; font-size: 12px;
-        }
-        .terminal-body {
-            flex: 1; padding: 16px; overflow-y: auto; font-family: monospace; font-size: 12px; color: #00fff9;
-            display: flex; flex-direction: column; gap: 6px;
-        }
-        .terminal-input-line {
-            display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #050505;
-            border-top: 1px solid rgba(255,255,255,0.08); font-family: monospace;
-        }
-        .terminal-input {
-            background: transparent; border: none; color: #fff; outline: none; flex: 1; font-family: monospace; font-size: 12px;
-            cursor: text !important;
+        .panel-btn:hover:not(.active) {
+            color: var(--ivory);
+            background: rgba(255, 255, 255, 0.05);
         }
 
-        .reveal { opacity: 0; transform: scale(0.9) translateY(30px); }
-        .reveal.active { animation: popIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .d-1 { animation-delay: 0.1s; } .d-2 { animation-delay: 0.2s; } .d-3 { animation-delay: 0.3s; }
-        @keyframes popIn { to { opacity: 1; transform: scale(1) translateY(0); } }
+        .hero-title {
+            background: linear-gradient(180deg, #ffffff 0%, #dcd6cb 58%, #8f897f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: letter-spacing 0.4s cubic-bezier(0.16, 1, 0.3, 1), filter 0.3s ease;
+        }
+        .hero-title:hover {
+            letter-spacing: -0.01em;
+            filter: drop-shadow(0 0 18px rgba(244, 242, 237, 0.14));
+        }
+
+        .avatar-ambient {
+            position: absolute;
+            inset: -34px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--iris-halo) 0%, transparent 66%);
+            pointer-events: none;
+            transition: background 0.5s ease;
+        }
+
+        .orbital-outer {
+            position: absolute;
+            inset: -16px;
+            border-radius: 50%;
+            border: 1px dashed rgba(244, 242, 237, 0.14);
+            animation: spinSlow 30s linear infinite;
+            pointer-events: none;
+        }
+        .orbital-ticks {
+            position: absolute;
+            inset: -21px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .orbital-ticks::before,
+        .orbital-ticks::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 1px;
+            height: 5px;
+            background: rgba(244, 242, 237, 0.28);
+            transform: translateX(-50%);
+            box-shadow: 0 183px 0 rgba(244, 242, 237, 0.28);
+        }
+        .orbital-ticks::after {
+            top: 50%;
+            left: 0;
+            width: 5px;
+            height: 1px;
+            transform: translateY(-50%);
+            box-shadow: 183px 0 0 rgba(244, 242, 237, 0.28);
+        }
+
+        .orbital-inner {
+            position: absolute;
+            inset: -8px;
+            border-radius: 50%;
+            border: 1px solid rgba(244, 242, 237, 0.16);
+            border-top-color: rgba(244, 242, 237, 0.45);
+            border-bottom-color: transparent;
+            animation: spinSlow 14s linear infinite reverse;
+            pointer-events: none;
+        }
+        @keyframes spinSlow {
+            to { transform: rotate(360deg); }
+        }
 
         .avatar-wrapper {
             position: relative;
-            width: 160px;
-            height: 160px;
+            width: 146px;
+            height: 146px;
             border-radius: 50%;
             padding: 2px;
-            background: linear-gradient(180deg, rgba(255,255,255,0.2), #17171d 60%, rgba(158,27,34,0.6));
-            box-shadow: 0 0 35px rgba(0,0,0,0.9);
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(158, 27, 34, 0.45) 100%);
+            box-shadow: 0 22px 52px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.18);
             overflow: hidden;
-            cursor: pointer;
         }
 
         #ascii-canvas {
@@ -270,104 +345,306 @@
             height: 100%;
             display: block;
             border-radius: 50%;
-            background: #030304;
+            background: #040406;
         }
 
         .controls {
-            margin-top: 18px;
-            display: flex;
-            gap: 8px;
+            margin-top: 14px;
+            display: inline-flex;
+            gap: 4px;
+            padding: 3px;
+            border-radius: 10px;
+            background: rgba(12, 12, 16, 0.65);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             z-index: 10;
         }
         .iris-btn {
-            background: rgba(15, 15, 22, 0.75);
-            backdrop-filter: blur(8px);
-            color: rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            padding: 4px 10px;
+            background: transparent;
+            color: rgba(244, 242, 237, 0.5);
+            border: 1px solid transparent;
+            padding: 3px 10px;
             font-size: 11px;
             font-weight: 500;
-            letter-spacing: 0.04em;
-            border-radius: 6px;
-            cursor: pointer;
+            letter-spacing: 0.03em;
+            border-radius: 7px;
             font-family: inherit;
-            transition: all 0.2s ease;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: all 0.22s ease;
         }
         .iris-btn:hover {
-            color: #ffffff;
-            border-color: rgba(255, 255, 255, 0.45);
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-1px);
+            color: var(--ivory);
+            background: rgba(255, 255, 255, 0.05);
         }
         .iris-btn.active[data-iris="crimson"] {
-            color: #ff8b8b;
-            border-color: rgba(235, 95, 70, 0.85);
-            background-color: rgba(175, 28, 36, 0.35);
-            box-shadow: 0 0 12px rgba(235, 95, 70, 0.35);
+            color: #f3b3b3;
+            border-color: rgba(185, 58, 64, 0.45);
+            background: rgba(158, 27, 34, 0.28);
         }
         .iris-btn.active[data-iris="ice"] {
-            color: #9fe2ff;
-            border-color: rgba(70, 138, 185, 0.85);
-            background-color: rgba(18, 42, 68, 0.5);
-            box-shadow: 0 0 12px rgba(70, 138, 185, 0.35);
+            color: #c5e3f6;
+            border-color: rgba(105, 160, 200, 0.45);
+            background: rgba(45, 92, 130, 0.3);
         }
         .iris-btn.active[data-iris="amber"] {
-            color: #ffd875;
-            border-color: rgba(242, 195, 95, 0.85);
-            background-color: rgba(185, 118, 28, 0.35);
-            box-shadow: 0 0 12px rgba(242, 195, 95, 0.35);
+            color: #f2d59b;
+            border-color: rgba(205, 155, 65, 0.45);
+            background: rgba(160, 102, 24, 0.28);
         }
-        .iris-btn.active {
-            color: #eae8e3;
-            border-color: rgba(158, 27, 34, 0.9);
-            background-color: rgba(158, 27, 34, 0.35);
+
+        .glass-btn {
+            background: rgba(16, 16, 21, 0.64);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 44px rgba(0, 0, 0, 0.52);
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.3s ease, background 0.3s ease;
         }
-        @media (pointer: fine) {
-            .avatar-wrapper, .iris-btn { cursor: none; }
+        .glass-btn:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            background: rgba(24, 24, 30, 0.76);
+        }
+        .glass-btn-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.12s ease-out, border-color 0.3s ease, background 0.3s ease;
+        }
+        .glass-btn-content { transform: translateZ(24px); }
+        .glass-btn-glow {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle 160px at var(--x, 50%) var(--y, 50%), rgba(244, 242, 237, 0.1), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .glass-btn:hover .glass-btn-glow { opacity: 1; }
+
+        button, input, a, *:focus { outline: none !important; }
+
+        #audio-dock-wrap {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            opacity: 0;
+            z-index: 60;
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 94vw;
+        }
+        #audio-dock-wrap.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        #tracklist-popover {
+            position: absolute;
+            bottom: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(8px) scale(0.97);
+            width: 220px;
+            max-height: 220px;
+            overflow-y: auto;
+            border-radius: 14px;
+            padding: 6px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #tracklist-popover.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+        #tracklist-popover::-webkit-scrollbar { width: 4px; }
+        #tracklist-popover::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+        .track-item {
+            width: 100%;
+            text-align: left;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: rgba(244, 242, 237, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.18s ease;
+        }
+        .track-item:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--ivory);
+        }
+        .track-item.active {
+            background: rgba(244, 242, 237, 0.12);
+            color: var(--ivory);
+        }
+
+        .audio-bars .bar {
+            transition: height 0.2s ease, background-color 0.2s ease;
+            background: rgba(244, 242, 237, 0.35);
+        }
+        .audio-bars.playing .bar:nth-child(1) { animation: eq 0.75s ease-in-out infinite alternate; }
+        .audio-bars.playing .bar:nth-child(2) { animation: eq 0.52s ease-in-out infinite alternate-reverse; }
+        .audio-bars.playing .bar:nth-child(3) { animation: eq 0.9s ease-in-out infinite alternate; }
+        .audio-bars.playing .bar:nth-child(4) { animation: eq 0.62s ease-in-out infinite alternate-reverse; }
+        @keyframes eq {
+            0% { height: 3px; background: rgba(244, 242, 237, 0.35); }
+            100% { height: 14px; background: var(--ivory); }
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+            width: 44px;
+            transition: width 0.3s ease;
+        }
+        #audio-dock:hover input[type=range] { width: 64px; }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 9px;
+            width: 9px;
+            border-radius: 50%;
+            background: var(--ivory);
+            margin-top: -3px;
+            transition: transform 0.2s ease;
+        }
+        input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.2); }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 3px;
+            background: rgba(244, 242, 237, 0.18);
+            border-radius: 2px;
+        }
+
+        #terminal-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 4, 6, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            z-index: 12000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+            padding: 1rem;
+        }
+        #terminal-modal.active { opacity: 1; pointer-events: auto; }
+        .terminal-box {
+            width: 100%;
+            max-width: 640px;
+            height: 380px;
+            background: rgba(12, 12, 15, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transform: scale(0.96);
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #terminal-modal.active .terminal-box { transform: scale(1); }
+        .terminal-header {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 11px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+        }
+        .terminal-body {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            color: var(--platinum);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 16px;
+            background: rgba(0, 0, 0, 0.35);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+        }
+        .terminal-input {
+            background: transparent;
+            border: none;
+            color: var(--ivory);
+            outline: none;
+            flex: 1;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            cursor: text !important;
+        }
+
+        .reveal { opacity: 0; transform: translateY(20px) scale(0.97); }
+        .reveal.active { animation: popIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .d-1 { animation-delay: 0.06s; }
+        .d-2 { animation-delay: 0.14s; }
+        .d-3 { animation-delay: 0.22s; }
+        .d-4 { animation-delay: 0.3s; }
+        @keyframes popIn {
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
     </style>
 </head>
 <body>
 
     <div id="preloader">
-        <div class="loader-wrapper font-mono">
-            <span id="typewriter" class="loader-text"></span>
+        <div class="loader-wrapper">
+            <span id="typewriter" class="loader-text"></span><span class="loader-caret"></span>
         </div>
-        <div id="loader-sub" class="loader-sub font-mono">[ CLICK ANYWHERE TO ENTER ]</div>
+        <div id="loader-sub" class="loader-sub">[ click anywhere to enter ]</div>
     </div>
 
-    <div id="clock-widget">
-        <div class="flex items-center gap-2 text-cyan-400 font-bold tracking-wider">
-            <span>MSK:</span> <span id="clock-msk">00:00:00</span>
+    <div id="clock-widget" class="hud-pill font-mono-ui">
+        <div class="flex items-center justify-between gap-4 tracking-wider">
+            <span class="text-white/40">MSK</span>
+            <span id="clock-msk" class="text-[#f4f2ed] font-medium">00:00:00</span>
         </div>
-        <div class="flex items-center gap-2 text-pink-400 font-bold tracking-wider">
-            <span>KIEV:</span> <span id="clock-kiev">00:00:00</span>
+        <div class="flex items-center justify-between gap-4 tracking-wider">
+            <span class="text-white/40">KIEV</span>
+            <span id="clock-kiev" class="text-[#d6cfc2] font-medium">00:00:00</span>
         </div>
     </div>
 
-    <a href="work/pricing.html" id="pricing-btn">
-        <span class="text-cyan-400 font-bold">$$</span>
-        <span class="tracking-wider">PRICING</span>
-    </a>
-
-    <div id="bg-panel">
-        <button class="panel-btn active" data-bg="1">THEME 1</button>
-        <button class="panel-btn" data-bg="2">THEME 2</button>
+    <div id="bg-panel" class="hud-pill">
+        <button class="panel-btn active" data-bg="1">VIDEO</button>
+        <button class="panel-btn" data-bg="2">MINIMAL</button>
     </div>
 
     <div id="terminal-modal">
         <div class="terminal-box">
             <div class="terminal-header">
-                <span class="text-white/60">root@fuckdarksidee:~ (v2.6)</span>
-                <button id="term-close" class="text-white/40 hover:text-white cursor-pointer">✕ ESC</button>
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/15 inline-block"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/15 inline-block"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/15 inline-block"></span>
+                    <span class="text-white/50 ml-2">root@fuckdarksidee:~</span>
+                </div>
+                <button id="term-close" class="text-white/40 hover:text-white transition-colors">ESC ✕</button>
             </div>
             <div id="terminal-output" class="terminal-body">
-                <div>[SYSTEM] Secure shell initialized. Type <span class="text-pink-400">"help"</span> for commands.</div>
+                <div class="text-white/60">[SYSTEM] Session initialized. Type <span class="text-[#f4f2ed] font-medium">"help"</span> for commands.</div>
             </div>
             <div class="terminal-input-line">
-                <span class="text-cyan-400">guest@sys:~$</span>
-                <input type="text" id="terminal-field" class="terminal-input" autofocus autocomplete="off" spellcheck="false">
+                <span class="text-white/45">guest@sys:~$</span>
+                <input type="text" id="terminal-field" class="terminal-input" autofocus autocomplete="off" spellcheck="false" placeholder="type a command...">
             </div>
         </div>
     </div>
@@ -377,37 +654,56 @@
     <div class="noise"></div>
     <canvas id="canvas"></canvas>
     <video id="bg-video" src="bg.mp4" autoplay muted loop playsinline></video>
+    <div class="bg-vignette"></div>
 
     <div class="cursor-dot" id="cursor-dot"></div>
     <div class="cursor-ring" id="cursor-ring"></div>
 
-    <div id="audio-dock" class="fixed bottom-6 left-1/2 z-50 flex items-center gap-3 sm:gap-4 px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-white/5 border border-white/10 backdrop-blur-md hover:bg-white/10 hover:border-white/20 transition-colors">
-        <button id="play-btn" class="text-xs font-bold tracking-widest text-white/50 hover:text-white transition-colors flex items-center gap-2 outline-none">
-            <svg id="play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-            <svg id="pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </button>
+    <div id="audio-dock-wrap">
+        <div id="tracklist-popover" class="hud-pill"></div>
 
-        <div class="audio-bars flex items-end gap-[3px] h-4 pointer-events-none">
-            <div class="bar w-1.5 h-[3px] bg-white/40 rounded-t-sm"></div>
-            <div class="bar w-1.5 h-[3px] bg-white/40 rounded-t-sm"></div>
-            <div class="bar w-1.5 h-[3px] bg-white/40 rounded-t-sm"></div>
-            <div class="bar w-1.5 h-[3px] bg-white/40 rounded-t-sm"></div>
+        <div id="audio-dock" class="hud-pill relative flex items-center gap-2.5 sm:gap-3.5 px-4 sm:px-5 py-2.5 rounded-full hover:border-white/20 transition-colors overflow-hidden">
+            <button id="prev-btn" class="text-[11px] font-mono-ui text-white/45 hover:text-white transition-colors px-1" title="Previous">⟨</button>
+
+            <button id="play-btn" class="text-white/60 hover:text-white transition-colors flex items-center justify-center w-6 h-6" title="Play / Pause (Space)">
+                <svg id="play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                <svg id="pause-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+            </button>
+
+            <button id="next-btn" class="text-[11px] font-mono-ui text-white/45 hover:text-white transition-colors px-1" title="Next">⟩</button>
+
+            <div class="h-3.5 w-[1px] bg-white/10"></div>
+
+            <div class="audio-bars flex items-end gap-[3px] h-4 pointer-events-none">
+                <div class="bar w-[3px] h-[3px] rounded-full"></div>
+                <div class="bar w-[3px] h-[3px] rounded-full"></div>
+                <div class="bar w-[3px] h-[3px] rounded-full"></div>
+                <div class="bar w-[3px] h-[3px] rounded-full"></div>
+            </div>
+
+            <button id="tracklist-btn" class="text-[10px] font-mono-ui text-white/65 hover:text-white tracking-widest min-w-[58px] text-center transition-colors" title="Select track">
+                TRACK 11
+            </button>
+
+            <span id="audio-time" class="hidden sm:inline text-[10px] font-mono-ui text-white/35 tabular-nums">0:00</span>
+
+            <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.5">
+
+            <div id="audio-progress-track" class="absolute bottom-0 left-0 right-0 h-[3px] bg-white/5 cursor-pointer group">
+                <div id="audio-progress" class="h-full bg-[#e6e0d4]/70 w-0 transition-[width] duration-100"></div>
+            </div>
         </div>
-
-        <span id="track-name" class="text-[10px] font-mono text-white/40 tracking-wider">TRACK 11</span>
-
-        <button id="next-btn" class="text-[10px] font-bold text-white/50 hover:text-[#00fff9] transition-colors px-1">NEXT ⟩</button>
-
-        <input type="range" id="vol-slider" min="0" max="1" step="0.01" value="0.5" class="outline-none">
     </div>
 
-    <div class="relative z-20 h-screen w-full flex flex-col items-center justify-center pointer-events-none px-4">
+    <main class="relative z-20 h-screen w-full flex flex-col items-center justify-center pointer-events-none px-4 pb-12">
         <div class="max-w-md w-full flex flex-col items-center pointer-events-auto">
-            
-            <div class="reveal relative mb-6 sm:mb-8 group flex flex-col items-center">
+
+            <div class="reveal relative mb-5 group flex flex-col items-center">
                 <div class="relative">
-                    <div class="absolute -inset-4 border border-white/10 rounded-full animate-[spin_10s_linear_infinite] group-hover:border-[#ff00c1]/50 transition-colors pointer-events-none"></div>
-                    <div class="absolute -inset-2 border border-white/20 rounded-full animate-[spin_7s_linear_infinite_reverse] group-hover:border-[#00fff9]/50 transition-colors pointer-events-none"></div>
+                    <div class="avatar-ambient" id="avatar-ambient"></div>
+                    <div class="orbital-ticks"></div>
+                    <div class="orbital-outer"></div>
+                    <div class="orbital-inner"></div>
                     <div class="avatar-wrapper">
                         <canvas id="ascii-canvas"></canvas>
                     </div>
@@ -419,33 +715,74 @@
                 </div>
             </div>
 
-            <h1 id="terminal-trigger" class="reveal d-1 glitch text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter mb-2 uppercase text-center" data-text="FUCKDARKSIDEE" title="Click to open Terminal (~)">FUCKDARKSIDEE</h1>
-            
-            <p class="reveal d-2 text-white/50 text-[11px] sm:text-xs tracking-widest uppercase mb-6 sm:mb-8 font-medium text-center">digital & web dev</p>
+            <h1 id="terminal-trigger" class="reveal d-1 font-display hero-title text-3xl sm:text-4xl font-bold tracking-tight mb-1.5 uppercase text-center" title="Click to open Terminal (~)">FUCKDARKSIDEE</h1>
 
-            <div class="reveal d-3 w-full flex flex-col gap-4 perspective-[1000px]">
+            <div class="reveal d-2 flex items-center gap-2.5 mb-3">
+                <span class="h-[1px] w-4 bg-white/20"></span>
+                <p class="text-white/50 text-[11px] tracking-[0.26em] uppercase font-mono-ui">digital &amp; web dev</p>
+                <span class="h-[1px] w-4 bg-white/20"></span>
+            </div>
+
+            <div class="reveal d-2 flex flex-wrap items-center justify-center gap-1.5 mb-5">
+                <span class="text-[10px] font-mono-ui text-white/50 bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 rounded-full">WEB</span>
+                <span class="text-[10px] font-mono-ui text-white/50 bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 rounded-full">TG BOTS</span>
+                <span class="text-[10px] font-mono-ui text-white/50 bg-white/[0.04] border border-white/[0.08] px-2.5 py-0.5 rounded-full">UI / MOTION</span>
+                <span class="text-[10px] font-mono-ui text-emerald-300/80 bg-emerald-500/[0.07] border border-emerald-400/20 px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> AVAILABLE
+                </span>
+            </div>
+
+            <div class="reveal d-3 w-full flex flex-col gap-2.5 perspective-[1000px]">
                 <a href="https://t.me/fuckdarksidee" target="_blank" rel="noopener" class="glass-btn glass-btn-3d block w-full relative rounded-2xl overflow-hidden group">
                     <div class="glass-btn-glow"></div>
-                    <div class="glass-btn-content px-5 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between pointer-events-none">
-                        <div class="flex items-center gap-3">
+                    <div class="glass-btn-content px-5 py-3.5 flex items-center justify-between pointer-events-none">
+                        <div class="flex items-center gap-3.5">
                             <div class="relative">
-                                <img src="ava.png" alt="Avatar" class="w-10 h-10 rounded-full object-cover bg-zinc-900 border border-white/10 pointer-events-none">
-                                <div class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-black rounded-full animate-pulse"></div>
+                                <img src="ava.png" alt="Avatar" class="w-11 h-11 rounded-full object-cover bg-zinc-900 border border-white/15 pointer-events-none">
+                                <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-[#0e0e12] rounded-full"></span>
                             </div>
                             <div class="flex flex-col text-left">
-                                <span class="font-bold tracking-wide text-sm">Telegram</span>
-                                <span class="text-xs text-cyan-400 font-mono">@fuckdarksidee</span>
+                                <span class="font-medium tracking-wide text-sm text-[#f4f2ed]">Telegram</span>
+                                <span class="text-xs text-white/45 font-mono-ui">@fuckdarksidee</span>
                             </div>
                         </div>
-                        <span class="text-xs border border-white/20 px-3 py-1.5 rounded-full group-hover:bg-white group-hover:text-black transition-colors font-mono">OPEN</span>
+                        <span class="text-[11px] font-mono-ui tracking-wider text-white/80 border border-white/15 bg-white/[0.05] px-3.5 py-1.5 rounded-full group-hover:bg-[#f4f2ed] group-hover:text-[#08080a] group-hover:border-transparent transition-all duration-300">
+                            OPEN ↗
+                        </span>
                     </div>
                 </a>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button id="copy-tg-btn" class="glass-btn relative rounded-xl px-4 py-3 flex items-center justify-between group text-left overflow-hidden">
+                        <div class="glass-btn-glow"></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-medium text-[#f4f2ed]" id="copy-tg-label">Copy Handle</span>
+                            <span class="text-[10px] font-mono-ui text-white/40">@fuckdarksidee</span>
+                        </div>
+                        <span class="text-xs font-mono-ui text-white/50 group-hover:text-white transition-colors" id="copy-tg-icon">⎘</span>
+                    </button>
+
+                    <a href="work/pricing.html" id="pricing-btn" class="glass-btn relative rounded-xl px-4 py-3 flex items-center justify-between group text-left overflow-hidden">
+                        <div class="glass-btn-glow"></div>
+                        <div class="flex flex-col">
+                            <span class="text-xs font-medium text-[#f4f2ed]">Pricing</span>
+                            <span class="text-[10px] font-mono-ui text-white/40">от 1000 ₽</span>
+                        </div>
+                        <span class="text-xs font-mono-ui text-white/50 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all">↗</span>
+                    </a>
+                </div>
             </div>
+
+            <button id="terminal-hint-btn" class="reveal d-4 mt-4 text-[10px] font-mono-ui tracking-[0.22em] text-white/25 hover:text-white/60 transition-colors uppercase">
+                [ ~ ] terminal
+            </button>
+
         </div>
-    </div>
+    </main>
 
     <script>
         let isStarted = false;
+        let isPlaying = false;
         const isMobile = window.matchMedia("(pointer: coarse)").matches;
 
         const textToType = "darkprojects";
@@ -457,93 +794,181 @@
             if (charIndex < textToType.length) {
                 typewriterEl.textContent += textToType.charAt(charIndex);
                 charIndex++;
-                setTimeout(typeWriter, 100 + Math.random() * 60);
+                setTimeout(typeWriter, 85 + Math.random() * 55);
             } else {
                 loaderSub.classList.add('visible');
             }
         }
-        setTimeout(typeWriter, 300);
+        setTimeout(typeWriter, 250);
 
         const playlist = ['1.mp3', '2.mp3', '3.mp3', '4.mp3', '5.mp3', '6.mp3', '7.mp3', '8.mp3', '9.mp3', '10.mp3', '11.mp3', '12.mp3', '13.mp3'];
-        
         let currentBg = localStorage.getItem('selected_bg') || '1';
-        let currentTrackIdx = (currentBg === '2') ? 0 : -1; 
+        let currentTrackIdx = (currentBg === '2') ? 0 : 10;
 
         const music = document.getElementById('bg-music');
-        const trackNameEl = document.getElementById('track-name');
+        const tracklistBtn = document.getElementById('tracklist-btn');
+        const tracklistPopover = document.getElementById('tracklist-popover');
         const bgVideo = document.getElementById('bg-video');
+        const audioProgress = document.getElementById('audio-progress');
+        const audioTime = document.getElementById('audio-time');
+
+        function formatTime(sec) {
+            if (!sec || isNaN(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function renderTracklist() {
+            tracklistPopover.innerHTML = '';
+            playlist.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `track-item${idx === currentTrackIdx ? ' active' : ''}`;
+                btn.innerHTML = `<span>TRACK ${String(idx + 1).padStart(2, '0')}</span><span>${idx === currentTrackIdx ? '●' : ''}</span>`;
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    loadTrack(idx);
+                    music.play().then(() => setPlayUI(true)).catch(() => {});
+                    tracklistPopover.classList.remove('open');
+                });
+                tracklistPopover.appendChild(btn);
+            });
+        }
 
         function loadTrack(idx) {
-            if (idx === -1) {
-                music.src = '11.mp3';
-                trackNameEl.innerText = 'TRACK 11';
-            } else {
-                music.src = playlist[idx];
-                trackNameEl.innerText = `TRACK ${idx + 1}`;
-            }
+            currentTrackIdx = ((idx % playlist.length) + playlist.length) % playlist.length;
+            music.src = playlist[currentTrackIdx];
+            tracklistBtn.innerText = `TRACK ${String(currentTrackIdx + 1).padStart(2, '0')}`;
+            audioProgress.style.width = '0%';
+            audioTime.innerText = '0:00';
             music.load();
+            renderTracklist();
         }
         loadTrack(currentTrackIdx);
+
+        function setPlayUI(playing) {
+            isPlaying = playing;
+            window.isPlaying = playing;
+            const audioBars = document.querySelector('.audio-bars');
+            const playIcon = document.getElementById('play-icon');
+            const pauseIcon = document.getElementById('pause-icon');
+            const playBtn = document.getElementById('play-btn');
+
+            if (playing) {
+                audioBars.classList.add('playing');
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+                playBtn.classList.replace('text-white/60', 'text-[#f4f2ed]');
+            } else {
+                audioBars.classList.remove('playing');
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+                playBtn.classList.replace('text-[#f4f2ed]', 'text-white/60');
+            }
+        }
 
         document.getElementById('preloader').addEventListener('click', () => {
             if (isStarted) return;
             isStarted = true;
 
-            document.getElementById('preloader').style.transform = 'translateY(-100%)';
+            const preloader = document.getElementById('preloader');
+            preloader.style.transform = 'translateY(-100%)';
+            preloader.style.opacity = '0';
 
             music.volume = document.getElementById('vol-slider').value;
-            music.play().then(() => {
-                document.querySelector('.audio-bars').classList.add('playing');
-                document.getElementById('play-icon').classList.add('hidden');
-                document.getElementById('pause-icon').classList.remove('hidden');
-                document.getElementById('play-btn').classList.replace('text-white/50', 'text-[#00fff9]');
-                window.isPlaying = true;
-                isPlaying = true;
-            }).catch(() => {});
+            music.play().then(() => setPlayUI(true)).catch(() => {});
 
             setTimeout(() => {
                 document.querySelectorAll('.reveal').forEach(el => el.classList.add('active'));
-                document.getElementById('audio-dock').classList.add('active');
+                document.getElementById('audio-dock-wrap').classList.add('active');
                 document.getElementById('clock-widget').classList.add('active');
-                document.getElementById('pricing-btn').classList.add('active');
                 document.getElementById('bg-panel').classList.add('active');
-            }, 400);
+            }, 320);
+        });
+
+        music.addEventListener('timeupdate', () => {
+            if (music.duration > 0) {
+                const pct = (music.currentTime / music.duration) * 100;
+                audioProgress.style.width = `${pct}%`;
+                audioTime.innerText = formatTime(music.currentTime);
+            }
         });
 
         music.addEventListener('ended', () => {
-            if (currentTrackIdx === -1) {
-                music.play();
-            } else {
-                currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
-                loadTrack(currentTrackIdx);
-                music.play();
-            }
+            loadTrack(currentTrackIdx + 1);
+            music.play().catch(() => {});
+        });
+
+        document.getElementById('audio-progress-track').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!music.duration) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            music.currentTime = ratio * music.duration;
+        });
+
+        tracklistBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            tracklistPopover.classList.toggle('open');
         });
 
         document.getElementById('next-btn').addEventListener('click', (e) => {
             e.stopPropagation();
-            if (currentTrackIdx === -1) {
-                currentTrackIdx = 0;
+            loadTrack(currentTrackIdx + 1);
+            if (isPlaying) music.play().catch(() => {});
+        });
+
+        document.getElementById('prev-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            loadTrack(currentTrackIdx - 1);
+            if (isPlaying) music.play().catch(() => {});
+        });
+
+        const playBtn = document.getElementById('play-btn');
+        const volSlider = document.getElementById('vol-slider');
+        volSlider.addEventListener('input', (e) => { music.volume = e.target.value; });
+
+        playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (isPlaying) {
+                music.pause();
+                setPlayUI(false);
             } else {
-                currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
+                music.play().then(() => setPlayUI(true)).catch(() => {});
             }
-            loadTrack(currentTrackIdx);
-            if (window.isPlaying || isPlaying) music.play();
+        });
+
+        const copyTgBtn = document.getElementById('copy-tg-btn');
+        const copyTgLabel = document.getElementById('copy-tg-label');
+        const copyTgIcon = document.getElementById('copy-tg-icon');
+        let copyTimer = null;
+
+        copyTgBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const handle = '@fuckdarksidee';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(handle).catch(() => {});
+            }
+            copyTgLabel.innerText = 'Copied!';
+            copyTgIcon.innerText = '✓';
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+                copyTgLabel.innerText = 'Copy Handle';
+                copyTgIcon.innerText = '⎘';
+            }, 1800);
         });
 
         function updateClocks() {
             const now = new Date();
-            const timeMsk = now.toLocaleTimeString('ru-RU', { timeZone: 'Europe/Moscow', hour12: false });
-            const timeKiev = now.toLocaleTimeString('ru-RU', { timeZone: 'Europe/Kyiv', hour12: false });
-            
-            document.getElementById('clock-msk').innerText = timeMsk;
-            document.getElementById('clock-kiev').innerText = timeKiev;
+            document.getElementById('clock-msk').innerText = now.toLocaleTimeString('ru-RU', { timeZone: 'Europe/Moscow', hour12: false });
+            document.getElementById('clock-kiev').innerText = now.toLocaleTimeString('ru-RU', { timeZone: 'Europe/Kyiv', hour12: false });
         }
         setInterval(updateClocks, 1000);
         updateClocks();
 
         const terminalModal = document.getElementById('terminal-modal');
         const terminalTrigger = document.getElementById('terminal-trigger');
+        const terminalHintBtn = document.getElementById('terminal-hint-btn');
         const termClose = document.getElementById('term-close');
         const termField = document.getElementById('terminal-field');
         const termOutput = document.getElementById('terminal-output');
@@ -551,63 +976,90 @@
         function toggleTerminal() {
             terminalModal.classList.toggle('active');
             if (terminalModal.classList.contains('active')) {
-                termField.focus();
+                setTimeout(() => termField.focus(), 50);
             }
         }
 
-        terminalTrigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleTerminal();
+        terminalTrigger.addEventListener('click', (e) => { e.stopPropagation(); toggleTerminal(); });
+        terminalHintBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTerminal(); });
+        termClose.addEventListener('click', () => toggleTerminal());
+        terminalModal.addEventListener('click', (e) => {
+            if (e.target === terminalModal) terminalModal.classList.remove('active');
         });
 
-        termClose.addEventListener('click', () => toggleTerminal());
-
         window.addEventListener('keydown', (e) => {
-            if (e.key === '`' || e.key === '~' || (e.key === 'ё' || e.key === 'Ё')) {
+            if (e.key === '`' || e.key === '~' || e.key === 'ё' || e.key === 'Ё') {
                 e.preventDefault();
                 toggleTerminal();
             }
-            if (e.key === 'Escape' && terminalModal.classList.contains('active')) {
-                terminalModal.classList.remove('active');
+            if (e.key === 'Escape') {
+                if (terminalModal.classList.contains('active')) terminalModal.classList.remove('active');
+                tracklistPopover.classList.remove('open');
+            }
+            if (e.code === 'Space' && isStarted && !terminalModal.classList.contains('active') && document.activeElement !== termField) {
+                e.preventDefault();
+                playBtn.click();
             }
         });
 
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
         termField.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
-                const cmd = termField.value.trim().toLowerCase();
+                const raw = termField.value.trim();
+                const cmd = raw.toLowerCase();
                 if (!cmd) return;
-                
+
                 const cmdLine = document.createElement('div');
-                cmdLine.innerHTML = `<span class="text-cyan-400">guest@sys:~$</span> ${escapeHtml(termField.value)}`;
+                cmdLine.innerHTML = `<span class="text-white/45">guest@sys:~$</span> <span class="text-[#f4f2ed]">${escapeHtml(raw)}</span>`;
                 termOutput.appendChild(cmdLine);
 
                 const resLine = document.createElement('div');
-                resLine.className = 'text-white/80';
+                resLine.className = 'text-white/75';
 
-                switch(cmd) {
+                switch (cmd) {
                     case 'help':
                         resLine.innerHTML = `Available commands:<br>
-                        - <span class="text-[#00fff9]">music</span>: toggle play/pause track<br>
-                        - <span class="text-[#00fff9]">whoami</span>: show user profile<br>
-                        - <span class="text-[#00fff9]">ping</span>: test connection latency<br>
-                        - <span class="text-[#00fff9]">clear</span>: clear terminal screen`;
+                        &nbsp;&nbsp;<span class="text-[#f4f2ed]">music</span> &nbsp;— toggle play/pause<br>
+                        &nbsp;&nbsp;<span class="text-[#f4f2ed]">next</span> &nbsp;&nbsp;— skip to next track<br>
+                        &nbsp;&nbsp;<span class="text-[#f4f2ed]">theme</span> &nbsp;— switch background theme<br>
+                        &nbsp;&nbsp;<span class="text-[#f4f2ed]">whoami</span> — show user profile<br>
+                        &nbsp;&nbsp;<span class="text-[#f4f2ed]">ping</span> &nbsp;&nbsp;— test connection latency<br>
+                        &nbsp;&nbsp;<span class="text-[#f4f2ed]">clear</span> &nbsp;— clear terminal screen`;
                         break;
                     case 'music':
                         playBtn.click();
-                        resLine.innerText = 'Audio playback toggled.';
+                        resLine.innerText = isPlaying ? 'Playback resumed.' : 'Playback paused.';
                         break;
+                    case 'next':
+                        loadTrack(currentTrackIdx + 1);
+                        if (isPlaying) music.play().catch(() => {});
+                        resLine.innerText = `Switched to TRACK ${String(currentTrackIdx + 1).padStart(2, '0')}.`;
+                        break;
+                    case 'theme': {
+                        const nextBg = currentBg === '1' ? '2' : '1';
+                        document.querySelector(`.panel-btn[data-bg="${nextBg}"]`).click();
+                        resLine.innerText = `Background switched to ${nextBg === '1' ? 'VIDEO' : 'MINIMAL'}.`;
+                        break;
+                    }
                     case 'whoami':
-                        resLine.innerText = 'FUCKDARKSIDEE [Digital & Web Dev / Motion Alchemist]';
+                        resLine.innerText = 'FUCKDARKSIDEE [Digital & Web Dev]';
                         break;
                     case 'ping':
-                        resLine.innerText = 'PING 127.0.0.1 (127.0.0.1): 56 data bytes. 56 bytes from 127.0.0.1: icmp_seq=1 time=0.231 ms';
+                        resLine.innerText = 'PING 127.0.0.1: 56 bytes icmp_seq=1 time=0.231 ms';
                         break;
                     case 'clear':
                         termOutput.innerHTML = '';
                         resLine.innerText = '';
                         break;
+                    case 'exit':
+                        terminalModal.classList.remove('active');
+                        resLine.innerText = '';
+                        break;
                     default:
-                        resLine.innerHTML = `Command not recognized: <span class="text-pink-400">${escapeHtml(termField.value)}</span>. Type "help".`;
+                        resLine.innerHTML = `Command not found: <span class="text-red-300">${escapeHtml(raw)}</span>. Type "help".`;
                 }
 
                 if (resLine.innerText || resLine.innerHTML) {
@@ -619,57 +1071,17 @@
             }
         });
 
-        function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        }
-
         window.addEventListener('click', (e) => {
-            if (terminalModal.contains(e.target) || isMobile || e.target.closest('#bg-panel') || e.target.closest('#pricing-btn')) return;
-
-            const cross = document.createElement('div');
-            cross.className = 'click-cross'; cross.innerText = '+';
-            cross.style.left = e.clientX + 'px'; cross.style.top = e.clientY + 'px';
-            document.body.appendChild(cross);
-            setTimeout(() => cross.remove(), 500);
-
-            for(let i=0; i<8; i++) {
-                const p = document.createElement('div');
-                p.className = 'click-pixel';
-                p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px';
-                const angle = (Math.PI * 2 / 8) * i; const dist = 40 + Math.random() * 40;
-                p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
-                p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
-                document.body.appendChild(p);
-                setTimeout(() => p.remove(), 600);
+            if (!e.target.closest('#audio-dock-wrap')) {
+                tracklistPopover.classList.remove('open');
             }
-        });
-
-        const playBtn = document.getElementById('play-btn');
-        const playIcon = document.getElementById('play-icon');
-        const pauseIcon = document.getElementById('pause-icon');
-        const audioBars = document.querySelector('.audio-bars');
-        const volSlider = document.getElementById('vol-slider');
-        
-        volSlider.addEventListener('input', (e) => { music.volume = e.target.value; });
-
-        let isPlaying = false;
-        playBtn.addEventListener('click', (e) => {
-            e.stopPropagation(); 
-            if (window.isPlaying || isPlaying) {
-                music.pause();
-                audioBars.classList.remove('playing');
-                playIcon.classList.remove('hidden'); pauseIcon.classList.add('hidden');
-                playBtn.classList.replace('text-[#00fff9]', 'text-white/50');
-                isPlaying = false;
-                window.isPlaying = false;
-            } else {
-                music.play();
-                audioBars.classList.add('playing');
-                playIcon.classList.add('hidden'); pauseIcon.classList.remove('hidden');
-                playBtn.classList.replace('text-white/50', 'text-[#00fff9]');
-                isPlaying = true;
-                window.isPlaying = true;
-            }
+            if (isMobile || terminalModal.contains(e.target) || e.target.closest('#bg-panel') || e.target.closest('#audio-dock-wrap')) return;
+            const ripple = document.createElement('div');
+            ripple.className = 'click-ripple';
+            ripple.style.left = `${e.clientX}px`;
+            ripple.style.top = `${e.clientY}px`;
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 550);
         });
 
         const dot = document.getElementById('cursor-dot');
@@ -677,85 +1089,73 @@
         let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
         let ringX = mouseX, ringY = mouseY;
         let isHovering = false;
-        let lastTrailTime = 0;
 
         if (!isMobile) {
+            let cursorVisible = false;
             window.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX; mouseY = e.clientY;
-                dot.style.transform = `translate(${mouseX - 2.5}px, ${mouseY - 2.5}px)`;
-
-                const now = performance.now();
-                if (now - lastTrailTime > 40) {
-                    lastTrailTime = now;
-                    const trail = document.createElement('div');
-                    trail.className = 'cursor-trail';
-                    trail.style.left = mouseX + 'px';
-                    trail.style.top = mouseY + 'px';
-                    document.body.appendChild(trail);
-                    setTimeout(() => trail.remove(), 600);
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                if (!cursorVisible) {
+                    cursorVisible = true;
+                    ringX = mouseX;
+                    ringY = mouseY;
+                    dot.style.opacity = '1';
+                    ring.style.opacity = '1';
                 }
+                dot.style.transform = `translate(${mouseX - 2.5}px, ${mouseY - 2.5}px)`;
             });
 
             function animateCursor() {
-                ringX += (mouseX - ringX) * 0.15;
-                ringY += (mouseY - ringY) * 0.15;
-                let offset = isHovering ? 30 : 15;
+                ringX += (mouseX - ringX) * 0.16;
+                ringY += (mouseY - ringY) * 0.16;
+                const offset = isHovering ? 24 : 16;
                 ring.style.transform = `translate(${ringX - offset}px, ${ringY - offset}px)`;
                 requestAnimationFrame(animateCursor);
             }
             animateCursor();
 
-            document.querySelectorAll('a, button, input[type="range"], .glitch, img, #preloader, .panel-btn').forEach(el => {
+            document.querySelectorAll('a, button, input[type="range"], #preloader, #terminal-trigger, .avatar-wrapper').forEach(el => {
                 el.addEventListener('mouseenter', () => {
                     isHovering = true;
-                    ring.style.width = '60px'; ring.style.height = '60px'; 
-                    ring.style.borderColor = '#00fff9';
+                    ring.style.width = '48px';
+                    ring.style.height = '48px';
+                    ring.style.borderColor = 'rgba(244, 242, 237, 0.7)';
+                    ring.style.backgroundColor = 'rgba(244, 242, 237, 0.04)';
                 });
                 el.addEventListener('mouseleave', () => {
                     isHovering = false;
-                    ring.style.width = '30px'; ring.style.height = '30px';
-                    ring.style.borderColor = 'rgba(255,255,255,0.5)';
+                    ring.style.width = '32px';
+                    ring.style.height = '32px';
+                    ring.style.borderColor = 'rgba(244, 242, 237, 0.35)';
+                    ring.style.backgroundColor = 'transparent';
                 });
             });
         }
 
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
-
         let particles = [];
-        let codeStrings = [];
-        const snippets = ['0x00F8', 'ptr->next', 'sys.override()', 'chmod 777', 'alloc(size)', '[kernel_hook]', 'jmp eax', 'FUCKDARKSIDEE', '01001011', 'root@localhost', 'inject.dll'];
 
         function initBackgrounds() {
             particles = [];
-            codeStrings = [];
-
-            const pCount = isMobile ? 45 : 120;
-            const cCount = isMobile ? 8 : 20;
+            const pCount = isMobile ? 42 : 100;
             for (let i = 0; i < pCount; i++) {
+                const depth = 0.4 + Math.random() * 0.9;
                 particles.push({
                     x: Math.random() * window.innerWidth,
                     y: Math.random() * window.innerHeight,
-                    vx: (Math.random() - 0.5) * 0.3,
-                    vy: (Math.random() - 0.5) * 0.3,
-                    size: Math.random() * 1.5
-                });
-            }
-            for (let i = 0; i < cCount; i++) {
-                codeStrings.push({
-                    x: Math.random() * window.innerWidth,
-                    y: Math.random() * window.innerHeight,
-                    vy: -0.2 - Math.random() * 0.6,
-                    text: snippets[Math.floor(Math.random() * snippets.length)],
-                    opacity: Math.random() * 0.12 + 0.04,
-                    size: Math.floor(Math.random() * 6 + 9)
+                    vx: (Math.random() - 0.5) * 0.22 * depth,
+                    vy: (Math.random() - 0.5) * 0.22 * depth,
+                    size: (Math.random() * 1.3 + 0.4) * depth,
+                    alpha: (Math.random() * 0.32 + 0.12) * depth,
+                    depth
                 });
             }
         }
 
-        function resize() { 
-            canvas.width = window.innerWidth; 
-            canvas.height = window.innerHeight; 
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
             initBackgrounds();
         }
         window.addEventListener('resize', resize);
@@ -776,41 +1176,50 @@
             if (currentBg === '2') {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-                codeStrings.forEach(c => {
-                    c.y += c.vy;
-                    if (c.y < -50) {
-                        c.y = canvas.height + 50; c.x = Math.random() * canvas.width;
-                        c.text = snippets[Math.floor(Math.random() * snippets.length)];
-                    }
-                    ctx.font = `${c.size}px monospace`;
-                    ctx.fillStyle = `rgba(0, 255, 249, ${c.opacity})`;
-                    ctx.fillText(c.text, c.x, c.y);
-                });
+                if (!isMobile) {
+                    const spot = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 280);
+                    spot.addColorStop(0, 'rgba(244, 242, 237, 0.045)');
+                    spot.addColorStop(1, 'transparent');
+                    ctx.fillStyle = spot;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
 
-                particles.forEach(p => {
-                    p.x += p.vx; p.y += p.vy;
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
                     if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
                     if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                    
+
                     if (!isMobile) {
-                        const dx = mouseX - p.x; const dy = mouseY - p.y;
-                        const dist = Math.sqrt(dx*dx + dy*dy);
-                        if (dist < 180) { p.x -= dx * 0.015; p.y -= dy * 0.015; }
+                        const dx = mouseX - p.x;
+                        const dy = mouseY - p.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 175) {
+                            p.x -= dx * 0.01 * p.depth;
+                            p.y -= dy * 0.01 * p.depth;
+                        }
                     }
-                    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
-                });
+
+                    ctx.fillStyle = `rgba(244, 242, 237, ${p.alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
 
                 if (!isMobile) {
-                    for(let i=0; i<particles.length; i++) {
-                        for(let j=i; j<particles.length; j++) {
+                    for (let i = 0; i < particles.length; i++) {
+                        for (let j = i + 1; j < particles.length; j++) {
                             const dx = particles[i].x - particles[j].x;
                             const dy = particles[i].y - particles[j].y;
-                            const dist = Math.sqrt(dx*dx + dy*dy);
-                            if (dist < 90) { 
-                                ctx.strokeStyle = `rgba(255,255,255,${0.15 - dist/600})`;
-                                ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y);
-                                ctx.lineTo(particles[j].x, particles[j].y); ctx.stroke();
+                            const dist = Math.sqrt(dx * dx + dy * dy);
+                            if (dist < 110) {
+                                ctx.strokeStyle = `rgba(244, 242, 237, ${(1 - dist / 110) * 0.09})`;
+                                ctx.lineWidth = 0.7;
+                                ctx.beginPath();
+                                ctx.moveTo(particles[i].x, particles[i].y);
+                                ctx.lineTo(particles[j].x, particles[j].y);
+                                ctx.stroke();
                             }
                         }
                     }
@@ -834,56 +1243,41 @@
                 currentBg = btn.dataset.bg;
                 localStorage.setItem('selected_bg', currentBg);
 
-                if (currentBg === '1') {
-                    currentTrackIdx = -1;
-                    loadTrack(-1);
-                } else {
-                    currentTrackIdx = 0;
-                    loadTrack(0);
-                }
-                if (window.isPlaying || isPlaying) {
-                    music.play();
-                }
+                loadTrack(currentBg === '1' ? 10 : 0);
+                if (isPlaying) music.play().catch(() => {});
 
                 applyThemeState();
             });
         });
 
-        document.querySelectorAll('.glass-btn-3d').forEach(btn => {
+        document.querySelectorAll('.glass-btn').forEach(btn => {
             btn.addEventListener('mousemove', (e) => {
                 if (isMobile) return;
                 const rect = btn.getBoundingClientRect();
-                const x = e.clientX - rect.left; const y = e.clientY - rect.top;
-                btn.style.setProperty('--x', `${x}px`); btn.style.setProperty('--y', `${y}px`);
-                const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -15;
-                const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 15;
-                btn.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.05, 1.05, 1.05)`;
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                btn.style.setProperty('--x', `${x}px`);
+                btn.style.setProperty('--y', `${y}px`);
+                if (btn.classList.contains('glass-btn-3d')) {
+                    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -8;
+                    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 8;
+                    btn.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                }
             });
             btn.addEventListener('mouseleave', () => {
                 if (isMobile) return;
-                btn.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                if (btn.classList.contains('glass-btn-3d')) {
+                    btn.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                }
             });
         });
 
-        (function() {
+        (function () {
             const CHAR_RAMP = ' .:-=+*#%@';
-
             const IRIS_THEMES = {
-                crimson: {
-                    outer: [72, 10, 14],
-                    mid: [175, 28, 36],
-                    inner: [235, 95, 70],
-                },
-                ice: {
-                    outer: [18, 42, 68],
-                    mid: [70, 138, 185],
-                    inner: [185, 225, 245],
-                },
-                amber: {
-                    outer: [68, 38, 8],
-                    mid: [185, 118, 28],
-                    inner: [242, 195, 95],
-                },
+                crimson: { outer: [72, 10, 14], mid: [175, 28, 36], inner: [235, 95, 70], halo: 'rgba(158, 27, 34, 0.16)' },
+                ice: { outer: [18, 42, 68], mid: [70, 138, 185], inner: [185, 225, 245], halo: 'rgba(70, 138, 185, 0.16)' },
+                amber: { outer: [68, 38, 8], mid: [185, 118, 28], inner: [242, 195, 95], halo: 'rgba(185, 118, 28, 0.16)' }
             };
 
             const eyeCanvas = document.getElementById('ascii-canvas');
@@ -901,6 +1295,14 @@
             let nextBlinkAt = performance.now() + 2600;
             let blinkStart = -1;
             const BLINK_DURATION = 220;
+
+            function setIrisTheme(name) {
+                currentIris = IRIS_THEMES[name] ? name : 'crimson';
+                document.documentElement.style.setProperty('--iris-halo', IRIS_THEMES[currentIris].halo);
+                document.querySelectorAll('.iris-btn').forEach((b) => {
+                    b.classList.toggle('active', b.dataset.iris === currentIris);
+                });
+            }
 
             window.addEventListener('mousemove', (e) => {
                 const rect = eyeCanvas.getBoundingClientRect();
@@ -924,32 +1326,25 @@
             document.querySelectorAll('.iris-btn').forEach((btn) => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    document.querySelectorAll('.iris-btn').forEach((b) => b.classList.remove('active'));
-                    btn.classList.add('active');
-                    currentIris = btn.dataset.iris || 'crimson';
+                    setIrisTheme(btn.dataset.iris || 'crimson');
                 });
             });
 
             eyeCanvas.addEventListener('click', (e) => {
                 e.stopPropagation();
                 const themes = ['crimson', 'ice', 'amber'];
-                const nextIdx = (themes.indexOf(currentIris) + 1) % themes.length;
-                currentIris = themes[nextIdx];
-                document.querySelectorAll('.iris-btn').forEach((b) => {
-                    b.classList.toggle('active', b.dataset.iris === currentIris);
-                });
+                setIrisTheme(themes[(themes.indexOf(currentIris) + 1) % themes.length]);
             });
 
             function resizeEye() {
                 const rect = eyeCanvas.parentElement ? eyeCanvas.parentElement.getBoundingClientRect() : null;
-                const size = rect && rect.width > 0 ? Math.max(140, Math.floor(rect.width)) : 160;
+                const size = rect && rect.width > 0 ? Math.max(136, Math.floor(rect.width)) : 146;
                 eyeCanvas.width = size;
                 eyeCanvas.height = size;
             }
             resizeEye();
             window.addEventListener('resize', resizeEye);
             setTimeout(resizeEye, 500);
-            setTimeout(resizeEye, 1200);
 
             function drawEyeToOffscreen(cols, rows, now) {
                 if (offscreen.width !== cols || offscreen.height !== rows) {
@@ -980,7 +1375,7 @@
                 const eyeHalfW = w * 0.46;
                 const eyeHalfH = h * 0.42 * Math.max(0.04, openness);
 
-                offCtx.fillStyle = '#030304';
+                offCtx.fillStyle = '#040406';
                 offCtx.fillRect(0, 0, w, h);
 
                 offCtx.save();
@@ -1060,7 +1455,7 @@
                 drawEyeToOffscreen(cols, rows, now);
                 const pixels = offCtx.getImageData(0, 0, cols, rows).data;
 
-                eyeCtx.fillStyle = '#030304';
+                eyeCtx.fillStyle = '#040406';
                 eyeCtx.fillRect(0, 0, eyeCanvas.width, eyeCanvas.height);
 
                 eyeCtx.font = `600 ${cellH}px monospace`;
