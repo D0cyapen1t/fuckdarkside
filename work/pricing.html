@@ -6,14 +6,17 @@
     <title>Pricing | DarkProjects</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap');
 
         body { 
-            margin: 0; background: #09090b; color: #f4f4f5; 
+            margin: 0; background: #060608; color: #f4f2ed; 
             font-family: 'Inter', sans-serif; overflow-x: hidden; 
             user-select: none; min-height: 100vh;
             perspective: 1000px;
+            -webkit-font-smoothing: antialiased;
         }
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono-ui { font-family: 'JetBrains Mono', monospace; }
         @media (pointer: fine) {
             body { cursor: default; }
         }
@@ -33,18 +36,33 @@
         #bg-video.hidden-bg { opacity: 0; }
 
         .glass-card {
-            background: rgba(18, 18, 23, 0.7);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(16, 16, 21, 0.72);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 48px rgba(0, 0, 0, 0.55);
             transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
             transform-style: preserve-3d;
             will-change: transform;
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle 220px at var(--x, 50%) var(--y, 50%), rgba(244, 242, 237, 0.08), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+        .glass-card:hover::before {
+            opacity: 1;
         }
         .glass-card:hover {
-            background: rgba(24, 24, 30, 0.85);
+            background: rgba(22, 22, 28, 0.85);
             border-color: rgba(255, 255, 255, 0.22);
-            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.7), 0 0 25px rgba(255, 255, 255, 0.04);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 35px 70px rgba(0, 0, 0, 0.72);
         }
 
         .glass-btn {
@@ -117,21 +135,21 @@
     <video id="bg-video" src="bg.mp4" autoplay muted loop playsinline></video>
 
     <div id="bg-panel">
-        <button class="panel-btn active" data-bg="1">THEME 1</button>
-        <button class="panel-btn" data-bg="2">THEME 2</button>
+        <button class="panel-btn active font-mono-ui" data-bg="1">VIDEO</button>
+        <button class="panel-btn font-mono-ui" data-bg="2">MINIMAL</button>
     </div>
 
     <header class="max-w-4xl w-full mx-auto flex items-center justify-between mb-8 sm:mb-12 reveal d-1">
-        <a href="/" class="glass-btn px-3.5 py-2 rounded-xl text-xs font-medium text-white/70 hover:text-white transition-colors flex items-center gap-2">
+        <a href="../index.html" class="glass-btn px-3.5 py-2 rounded-xl text-xs font-medium text-white/70 hover:text-white transition-colors flex items-center gap-2">
             <span>←</span> На главную
         </a>
-        <span class="text-xs font-mono text-white/30 tracking-widest">PRICING</span>
     </header>
 
     <main class="max-w-4xl w-full mx-auto flex-1 flex flex-col justify-center my-auto">
         
         <div class="text-center mb-8 sm:mb-12 reveal d-2">
-            <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-2 sm:mb-3">Услуги и стоимость</h1>
+            <span class="inline-block text-[11px] font-mono-ui text-white/35 tracking-[0.28em] uppercase mb-2">PRICING</span>
+            <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#f4f2ed] mb-2 sm:mb-3">Услуги и стоимость</h1>
             <p class="text-xs sm:text-sm text-white/40 max-w-md mx-auto"></p>
         </div>
 
@@ -140,25 +158,25 @@
             <div class="glass-card rounded-2xl p-5 sm:p-8 flex flex-col justify-between" id="card-1">
                 <div>
                     <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-md border border-cyan-500/20">WEB</span>
-                        <span class="text-xs text-white/40 font-mono">от 3-5 дней</span>
+                        <span class="text-[11px] font-mono-ui text-[#f4f2ed] bg-white/10 px-2.5 py-1 rounded-md border border-white/15 tracking-wider">WEB</span>
+                        <span class="text-xs text-white/40 font-mono-ui">от 3-5 дней</span>
                     </div>
-                    <h2 class="text-lg sm:text-xl font-semibold text-white mb-2">Разработка сайтов</h2>
+                    <h2 class="font-display text-lg sm:text-xl font-semibold text-[#f4f2ed] mb-2">Разработка сайтов</h2>
                     <p class="text-xs text-white/50 mb-5 sm:mb-6 leading-relaxed"></p>
                     
                     <ul class="text-xs text-white/70 space-y-2.5 sm:space-y-3 mb-6 sm:mb-8">
-                        <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Кастомный дизайн</li>
-                        <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Адаптивность под любые экраны</li>
-                        <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Подключение API и форм обратной связи</li>
-                        <li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Базовая оптимизация производительности</li>
-						<li class="flex items-center gap-2.5"><span class="text-cyan-400">✓</span> Админ-Панели и системы уведомлений</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Кастомный дизайн</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Адаптивность под любые экраны</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Подключение API и форм обратной связи</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Базовая оптимизация производительности</li>
+						<li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Админ-Панели и системы уведомлений</li>
                     </ul>
                 </div>
 
                 <div>
                     <div class="flex items-baseline justify-between mb-4 pt-4 border-t border-white/10">
                         <span class="text-xs text-white/40">Стоимость</span>
-                        <span class="text-base sm:text-lg font-bold text-white tracking-tight">от 1500 ₽</span>
+                        <span class="text-base sm:text-lg font-bold text-[#f4f2ed] tracking-tight">от 1500 ₽</span>
                     </div>
                     <a href="https://t.me/fuckdarksidee" target="_blank" rel="noopener" class="glass-btn w-full py-3 sm:py-3.5 rounded-xl text-xs font-medium text-white flex items-center justify-center gap-2 group">
                         Заказать сайт <span class="group-hover:translate-x-1 transition-transform">→</span>
@@ -169,17 +187,17 @@
             <div class="glass-card rounded-2xl p-5 sm:p-8 flex flex-col justify-between" id="card-2">
                 <div>
                     <div class="flex items-center justify-between mb-4">
-                        <span class="text-xs font-mono text-pink-400 bg-pink-500/10 px-2.5 py-1 rounded-md border border-pink-500/20">TG BOTS</span>
-                        <span class="text-xs text-white/40 font-mono">от 2-4 дней</span>
+                        <span class="text-[11px] font-mono-ui text-[#d6cfc2] bg-white/[0.06] px-2.5 py-1 rounded-md border border-white/15 tracking-wider">TG BOTS</span>
+                        <span class="text-xs text-white/40 font-mono-ui">от 2-4 дней</span>
                     </div>
-                    <h2 class="text-lg sm:text-xl font-semibold text-white mb-2">Разработка ботов</h2>
+                    <h2 class="font-display text-lg sm:text-xl font-semibold text-[#f4f2ed] mb-2">Разработка ботов</h2>
                     <p class="text-xs text-white/50 mb-5 sm:mb-6 leading-relaxed">Создание телеграм-ботов любой сложности</p>
                     
                     <ul class="text-xs text-white/70 space-y-2.5 sm:space-y-3 mb-6 sm:mb-8">
-                        <li class="flex items-center gap-2.5"><span class="text-pink-400">✓</span> Интеграция платежных шлюзов</li>
-                        <li class="flex items-center gap-2.5"><span class="text-pink-400">✓</span> Подключение баз данных</li>
-                        <li class="flex items-center gap-2.5"><span class="text-pink-400">✓</span> Админ-панели и системы уведомлений</li>
-                        <li class="flex items-center gap-2.5"><span class="text-pink-400">✓</span> Настройка хостинга и поддержка</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Интеграция платежных шлюзов</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Подключение баз данных</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Админ-панели и системы уведомлений</li>
+                        <li class="flex items-center gap-2.5"><span class="text-[#d6cfc2]">✓</span> Настройка хостинга и поддержка</li>
                     </ul>
                 </div>
 
@@ -196,13 +214,32 @@
 
         </div>
 
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 sm:mt-6 reveal" style="animation-delay: 0.36s;">
+            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] px-4 py-3">
+                <div class="text-[10px] font-mono-ui text-white/35 mb-1">01</div>
+                <div class="text-xs font-medium text-[#f4f2ed]">Брифинг</div>
+            </div>
+            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] px-4 py-3">
+                <div class="text-[10px] font-mono-ui text-white/35 mb-1">02</div>
+                <div class="text-xs font-medium text-[#f4f2ed]">Прототип</div>
+            </div>
+            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] px-4 py-3">
+                <div class="text-[10px] font-mono-ui text-white/35 mb-1">03</div>
+                <div class="text-xs font-medium text-[#f4f2ed]">Разработка</div>
+            </div>
+            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] px-4 py-3">
+                <div class="text-[10px] font-mono-ui text-white/35 mb-1">04</div>
+                <div class="text-xs font-medium text-[#f4f2ed]">Запуск</div>
+            </div>
+        </div>
+
     </main>
 
     <footer class="max-w-4xl w-full mx-auto mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 reveal" style="animation-delay: 0.4s;">
         <p class="text-[11px] sm:text-xs text-white/35">© 2026 DarkProject. All rights reserved.</p>
         <div class="flex items-center gap-6">
             <a href="https://t.me/fuckdarksidee" target="_blank" rel="noopener" class="text-[11px] sm:text-xs text-white/40 hover:text-white transition-colors">Telegram</a>
-            <a href="/" class="text-[11px] sm:text-xs text-white/40 hover:text-white transition-colors">Главная</a>
+            <a href="../index.html" class="text-[11px] sm:text-xs text-white/40 hover:text-white transition-colors">Главная</a>
         </div>
     </footer>
 
@@ -291,8 +328,12 @@
                 });
 
                 card.addEventListener('mousemove', (e) => {
-                    const x = e.clientX - bounds.left - bounds.width / 2;
-                    const y = e.clientY - bounds.top - bounds.height / 2;
+                    const lx = e.clientX - bounds.left;
+                    const ly = e.clientY - bounds.top;
+                    card.style.setProperty('--x', `${lx}px`);
+                    card.style.setProperty('--y', `${ly}px`);
+                    const x = lx - bounds.width / 2;
+                    const y = ly - bounds.height / 2;
                     const rx = (-y / 25);
                     const ry = (x / 25);
                     card.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.01, 1.01, 1.01)`;
